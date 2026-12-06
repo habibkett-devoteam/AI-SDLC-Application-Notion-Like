@@ -3,11 +3,10 @@
 > **Ce dépôt sert à la semaine d'ateliers AI SDLC, du 7 au 11 décembre 2026.**
 > Il contient le code de l'application « notion like », le produit fil rouge des ateliers, ainsi qu'un petit site de présentation dans `docs/`. Les supports des ateliers (guide, kits, consignes) se trouvent dans un autre dépôt.
 >
-> - Dépôt des ateliers : [viviencolas/ai-shift-sdlc-workshop](https://github.com/viviencolas/ai-shift-sdlc-workshop)
 > - Guide participant : [viviencolas.github.io/ai-shift-sdlc-workshop](https://viviencolas.github.io/ai-shift-sdlc-workshop/)
 > - Site de la semaine (déroulé des ateliers) : [viviencolas.github.io/AI-SDLC-Application-Notion-Like](https://viviencolas.github.io/AI-SDLC-Application-Notion-Like/)
 > - Présentation fonctionnelle du produit : [produit.html](https://viviencolas.github.io/AI-SDLC-Application-Notion-Like/produit.html)
-> - Démo en ligne : [notion-like-theta.vercel.app](https://notion-like-theta.vercel.app)
+> - Démo en ligne : [https://notion-like-atelier.vercel.app](https://notion-like-atelier.vercel.app)
 
 ## Présentation
 
