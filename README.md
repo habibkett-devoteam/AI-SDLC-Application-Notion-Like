@@ -1,55 +1,90 @@
 # Application « notion like »
 
-Petite application de type Notion : des **pages imbriquées** faites de **blocs**, avec une barre latérale (recherche rapide, arborescence, modèles, corbeille), une icône et une couverture par page, et un éditeur de blocs (menu « / », raccourcis Markdown, poignée ⋮⋮ pour réordonner). C'est la base sur laquelle les participants ajoutent des fonctionnalités pendant les ateliers. Elle ne contient ni commentaires ni comptes utilisateurs.
+> **Ce dépôt sert à la semaine d'ateliers AI SDLC, du 7 au 11 décembre 2026.**
+> Il contient uniquement le code de l'application « notion like », le produit fil rouge des ateliers. Les supports des ateliers (guide, kits, consignes) se trouvent dans un autre dépôt.
+>
+> - Dépôt des ateliers : [viviencolas/ai-shift-sdlc-workshop](https://github.com/viviencolas/ai-shift-sdlc-workshop)
+> - Guide participant : [viviencolas.github.io/ai-shift-sdlc-workshop](https://viviencolas.github.io/ai-shift-sdlc-workshop/)
+> - Présentation fonctionnelle du produit : [PRODUIT.md](PRODUIT.md)
+> - Démo en ligne : [notion-like-theta.vercel.app](https://notion-like-theta.vercel.app)
 
-- **Blocs** : texte, titres 1 à 3, liste à puces, liste numérotée, case à cocher, bascule, citation, encadré, séparateur, code. Taper « / » pour choisir un type ; raccourcis en début de ligne : `# `, `## `, `### `, `- `, `1. `, `[] `, `> `, `---`.
-- **Réordonner** : glisser la poignée ⋮⋮, ou son menu (Monter, Descendre, Dupliquer, Transformer en…, Supprimer), ou Ctrl/⌘ + Maj + ↑/↓.
-- **Corbeille** : une page y part avec ses sous-pages ; on la restaure ou on la supprime définitivement depuis la corbeille.
+## Présentation
 
-**Stack** : Node 20+ (testé en 22), TypeScript, serveur `node:http` sans framework en local, front TypeScript sans framework, données dans **Postgres** (Neon sur Vercel, PGlite — un Postgres embarqué — en local). Dépendances : `pg` ; `@electric-sql/pglite` en développement seulement. Aucune clé, aucune donnée personnelle.
+L'application est un petit éditeur de type Notion : des **pages imbriquées** faites de **blocs**, avec une barre latérale (recherche rapide, arborescence, modèles, corbeille), une icône et une couverture par page, et un éditeur de blocs (menu « / », raccourcis Markdown, poignée ⋮⋮ pour réordonner). C'est la base sur laquelle les participants ajoutent des fonctionnalités pendant les ateliers. Elle ne gère ni commentaires ni comptes utilisateurs.
 
-## Lancer, tester
+- **Blocs** : texte, titres de niveau 1 à 3, liste à puces, liste numérotée, case à cocher, bascule, citation, encadré, séparateur et code. On tape « / » pour choisir un type, ou l'un des raccourcis suivants en début de ligne : `# `, `## `, `### `, `- `, `1. `, `[] `, `> `, `---`.
+- **Réordonner** : on glisse la poignée ⋮⋮, on passe par son menu (Monter, Descendre, Dupliquer, Transformer en…, Supprimer), ou on utilise Ctrl/⌘ + Maj + ↑/↓.
+- **Corbeille** : une page y part avec ses sous-pages ; on peut ensuite la restaurer ou la supprimer définitivement depuis la corbeille.
+
+La description détaillée de l'écran, des règles et des limites du produit se trouve dans [PRODUIT.md](PRODUIT.md).
+
+**Stack technique** : Node 20 ou plus (testé avec Node 22), TypeScript, un serveur `node:http` sans framework en local et un front TypeScript sans framework. Les données sont stockées dans **Postgres** : Neon sur Vercel, et PGlite (un Postgres embarqué) en local. Les dépendances se limitent à `pg`, plus `@electric-sql/pglite` en développement uniquement. L'application n'utilise aucune clé et ne stocke aucune donnée personnelle.
+
+## Installation et lancement local
+
+Le code de l'application se trouve à la racine du dépôt.
 
 ```bash
-cd application-notion-like
+git clone https://github.com/viviencolas/AI-SDLC-Application-Notion-Like
+cd AI-SDLC-Application-Notion-Like
 npm install
 npm run dev        # compile puis démarre sur http://localhost:3000
-npm test           # tests du modèle de page et de l'API (base jetable en mémoire)
-npm run typecheck  # vérification des types, serveur et front
 ```
 
-En local, la base est un dossier `data/pglite` créé au premier démarrage, avec des pages d'exemple ; supprimez `data/` pour repartir de zéro. Variables optionnelles (voir `.env.example`) : `PORT` (3000), `PGLITE_DIR` (`data/pglite`, ou `memory://` pour une base jetable).
+En local, la base est un dossier `data/pglite`, créé au premier démarrage avec des pages d'exemple. Pour repartir de zéro, il suffit de supprimer le dossier `data/`.
 
-## Base de données
+### Variables d'environnement
 
-- Le schéma est dans `migrations/NNN_nom.sql` (additif uniquement : créer des tables ou ajouter des colonnes ; ne jamais modifier une migration déjà appliquée, ajouter un nouveau fichier). En local, PGlite les applique au démarrage ; sur Vercel, `npm run build` exécute `scripts/migrate.mjs` sur la base Neon.
-- Les requêtes passent toutes par `sql(texte, paramètres)` dans `src/server/db.ts` : Postgres si `DATABASE_URL` est défini, PGlite sinon (en local uniquement). Toujours passer les valeurs en paramètres (`$1`, `$2`…).
-- `DATABASE_URL` ne doit jamais être écrit dans le dépôt ni dans un fichier `.env` commité.
+Toutes les variables sont optionnelles en local ; le fichier `.env.example` en donne la liste.
 
-## Déployer sur Vercel (avec Neon)
+| Variable | Valeur par défaut | Rôle |
+|----------|-------------------|------|
+| `PORT` | `3000` | Port du serveur local. |
+| `PGLITE_DIR` | `data/pglite` | Dossier de la base locale. La valeur `memory://` donne une base jetable. |
+| `DATABASE_URL` | aucune | Adresse de la base Postgres. Elle est fournie par l'intégration Neon sur Vercel ; en local, on la laisse vide pour utiliser PGlite. |
 
-Démo en ligne : https://notion-like-theta.vercel.app (projet Vercel `notion-like`, base Neon `notion-like-db`). Le projet est relié au dépôt GitHub avec la racine `application-notion-like` : chaque push sur une branche crée un déploiement de preview, et la production est mise à jour par les push sur `main`. Pour un déploiement manuel avec la CLI, lancer `vercel deploy --prod` depuis la racine du dépôt (et non depuis ce dossier), puisque la racine du projet est déjà réglée côté Vercel.
+`DATABASE_URL` ne doit jamais être écrite dans le dépôt, ni dans un fichier `.env` commité.
 
-Le projet s'importe tel quel : `vercel.json` fixe la commande de build (`npm run build` : compilation, puis migrations) et le dossier de sortie (`public/`) ; les routes de l'API sont les fonctions `api/pages/index.js` et `api/pages/[id].js`. Seule variable nécessaire : `DATABASE_URL`, fournie par l'intégration Neon.
-
-Procédure (une fois, avec un compte GitHub) :
-
-1. Aller sur [vercel.com/signup](https://vercel.com/signup) et choisir **Continue with GitHub** (l'offre gratuite « Hobby » suffit).
-2. **Add New… > Project**, puis dans « Import Git Repository » choisir `viviencolas/ai-shift-sdlc-workshop`. Si le dépôt n'apparaît pas, cliquer sur « Adjust GitHub App Permissions » et autoriser ce dépôt.
-3. Sur l'écran de configuration, à côté de **Root Directory**, cliquer sur **Edit** et choisir `application-notion-like`. Laisser « Framework Preset : Other » et les commandes par défaut (elles viennent de `vercel.json`). Ne rien saisir dans « Environment Variables ».
-4. Cliquer sur **Deploy**. Ce premier déploiement **échoue volontairement** avec le message « DATABASE_URL manquant » : la base n'existe pas encore.
-5. Dans le projet, onglet **Storage > Create Database** (ou « Marketplace »), choisir **Neon**, accepter les conditions, garder la région proposée et créer la base. À la question « Connect to project », choisir ce projet et cocher les environnements Production et Preview. Neon ajoute alors `DATABASE_URL` (vérifiable dans **Settings > Environment Variables**).
-6. Onglet **Deployments**, ouvrir le dernier déploiement, menu **… > Redeploy**. Cette fois le build crée les tables et la page d'exemple, puis le site est en ligne.
-7. L'URL publique est affichée sur le projet (forme `https://<projet>.vercel.app`, voir aussi **Settings > Domains**). Chaque `push` sur `main` redéploie automatiquement. Si l'URL demande une connexion Vercel, aller dans **Settings > Deployment Protection** et désactiver la protection pour la production.
-
-Test après déploiement (depuis un clone du dépôt, Node 20+, sans `npm install`) :
+## Tests
 
 ```bash
-cd application-notion-like
+npm test           # tests du modèle de page, de l'API et des règles de l'éditeur (base jetable en mémoire)
+npm run typecheck  # vérification des types, côté serveur et côté front
+```
+
+## Base de données et migrations
+
+- Le schéma est décrit dans les fichiers `migrations/NNN_nom.sql`. Les migrations sont uniquement additives : on crée des tables ou on ajoute des colonnes. On ne modifie jamais une migration déjà appliquée ; on ajoute un nouveau fichier à la place.
+- En local, PGlite applique les migrations au démarrage. Sur Vercel, `npm run build` exécute `scripts/migrate.mjs` sur la base Neon.
+- Toutes les requêtes passent par la fonction `sql(texte, paramètres)` de `src/server/db.ts`, qui utilise Postgres si `DATABASE_URL` est définie et PGlite sinon (en local uniquement). Les valeurs sont toujours passées en paramètres (`$1`, `$2`…).
+
+## Déploiement sur Vercel (avec Neon)
+
+La démo est en ligne sur https://notion-like-theta.vercel.app (projet Vercel `notion-like`, base Neon `notion-like-db`). Le projet Vercel est relié à ce dépôt GitHub : chaque push sur `main` met à jour la production, et chaque push sur une autre branche crée un déploiement de preview. Pour un déploiement manuel avec la CLI, on lance `vercel deploy --prod` depuis la racine du dépôt.
+
+Le projet s'importe tel quel. Le fichier `vercel.json` fixe la commande de build (`npm run build`, qui compile puis exécute les migrations) et le dossier de sortie (`public/`). Les routes de l'API sont les fonctions `api/pages/index.js` et `api/pages/[id].js`. La seule variable nécessaire est `DATABASE_URL`, fournie par l'intégration Neon.
+
+### Créer son propre déploiement
+
+La procédure se fait une seule fois, avec un compte GitHub :
+
+1. Rendez-vous sur [vercel.com/signup](https://vercel.com/signup) et choisissez **Continue with GitHub**. L'offre gratuite « Hobby » suffit.
+2. Cliquez sur **Add New… > Project**, puis, dans « Import Git Repository », choisissez ce dépôt (ou votre fork). S'il n'apparaît pas, cliquez sur « Adjust GitHub App Permissions » et autorisez-le.
+3. Sur l'écran de configuration, laissez la racine du dépôt comme dossier du projet, « Framework Preset : Other » et les commandes par défaut, qui viennent de `vercel.json`. Ne saisissez rien dans « Environment Variables ».
+4. Cliquez sur **Deploy**. Ce premier déploiement **échoue volontairement** avec le message « DATABASE_URL manquant », car la base n'existe pas encore.
+5. Dans le projet, ouvrez l'onglet **Storage > Create Database** (ou « Marketplace »), choisissez **Neon**, acceptez les conditions, gardez la région proposée et créez la base. À la question « Connect to project », choisissez ce projet et cochez les environnements Production et Preview. Neon ajoute alors `DATABASE_URL`, ce que l'on peut vérifier dans **Settings > Environment Variables**.
+6. Dans l'onglet **Deployments**, ouvrez le dernier déploiement, puis utilisez le menu **… > Redeploy**. Cette fois, le build crée les tables et les pages d'exemple, et le site est mis en ligne.
+7. L'URL publique est affichée sur le projet, sous la forme `https://<projet>.vercel.app` (voir aussi **Settings > Domains**). Chaque push sur `main` redéploie automatiquement le site. Si l'URL demande une connexion à Vercel, allez dans **Settings > Deployment Protection** et désactivez la protection pour la production.
+
+### Vérifier un déploiement
+
+Depuis un clone du dépôt, avec Node 20 ou plus et sans avoir besoin de `npm install` :
+
+```bash
 npm run smoke -- https://<projet>.vercel.app
 ```
 
-Le script crée une page et une sous-page, les relit, les modifie, passe par la corbeille (mise à la corbeille, restauration, suppression définitive) et s'arrête à la première erreur (code de sortie non nul). Puis ouvrir l'URL dans deux navigateurs : une page créée dans l'un doit apparaître dans l'autre après rechargement.
+Le script crée une page et une sous-page, les relit, les modifie, puis passe par la corbeille (mise à la corbeille, restauration, suppression définitive). Il s'arrête à la première erreur, avec un code de sortie non nul. Pour finir, ouvrez l'URL dans deux navigateurs : une page créée dans l'un doit apparaître dans l'autre après rechargement.
 
 ## Architecture
 
@@ -78,12 +113,13 @@ api/pages/            Fonctions Vercel (index.js, [id].js) : appellent dist/serv
 vercel.json           Configuration du build et de la sortie pour Vercel
 migrations/           Schéma SQL et pages d'exemple
 scripts/migrate.mjs   Applique les migrations sur Postgres au build
-  scripts/smoke.mjs   Test de fumée d'un déploiement (npm run smoke -- <url>)
+scripts/smoke.mjs     Test de fumée d'un déploiement (npm run smoke -- <url>)
 public/               index.html et style.css ; le front compilé va dans public/js/
 tests/                Tests node:test : modèle de page, API, règles de l'éditeur (shortcuts.test.ts)
+docs/captures/        Captures d'écran utilisées par PRODUIT.md
 ```
 
-Flux d'une requête : `handler.ts` lit la requête, appelle une fonction de `pages.ts`, qui valide l'entrée (`shared/validation.ts`) puis interroge la base avec `sql()`. Les erreurs sont des `HttpError` renvoyées en JSON `{ "error": "…" }`.
+Voici le parcours d'une requête : `handler.ts` lit la requête et appelle une fonction de `pages.ts`, qui valide l'entrée (`shared/validation.ts`) puis interroge la base avec `sql()`. Les erreurs sont des `HttpError`, renvoyées en JSON sous la forme `{ "error": "…" }`.
 
 ### API (JSON)
 
@@ -96,19 +132,25 @@ Flux d'une requête : `handler.ts` lit la requête, appelle une fonction de `pag
 | PUT | `/api/pages/:id` | Modifie `title`, `blocks`, `icon`, `cover` ; `trashed: true` met la page et ses sous-pages à la corbeille, `trashed: false` les restaure |
 | DELETE | `/api/pages/:id` | Supprime définitivement une page de la corbeille et ses sous-pages (409 si elle n'y est pas) |
 
-Données (table `pages`) : `parent_id` (page parente, `null` à la racine), `icon` (emoji), `cover` (`sunset`, `ocean`, `forest`, `dusk`, `sand`, `slate`), `position` (ordre parmi les sœurs), `trashed_at` (corbeille), `blocks` (tableau JSON ordonné de `{ id, type, text }`, plus `checked` pour une case, `body` pour une bascule, `icon` pour un encadré).
+Les données sont stockées dans la table `pages` : `parent_id` (page parente, `null` à la racine), `icon` (emoji), `cover` (`sunset`, `ocean`, `forest`, `dusk`, `sand` ou `slate`), `position` (ordre parmi les pages sœurs), `trashed_at` (date de mise à la corbeille) et `blocks` (tableau JSON ordonné d'objets `{ id, type, text }`, avec en plus `checked` pour une case à cocher, `body` pour une bascule et `icon` pour un encadré).
 
 ### Où ajouter une fonctionnalité
 
-Données : une nouvelle migration `migrations/NNN_….sql` et `src/shared/types.d.ts` · règles et requêtes : un nouveau module à côté de `pages.ts` · routes : `handler.ts` · écran : `src/client/` · tests : un fichier `tests/*.test.ts`. Le build compile `src/` vers `dist/` (serveur) et `public/js/` (front).
+- **Données** : une nouvelle migration `migrations/NNN_….sql` et une mise à jour de `src/shared/types.d.ts`.
+- **Règles métier et requêtes** : un nouveau module à côté de `pages.ts`.
+- **Routes** : `handler.ts`.
+- **Écran** : `src/client/`.
+- **Tests** : un nouveau fichier `tests/*.test.ts`.
+
+Le build compile `src/` vers `dist/` pour le serveur et vers `public/js/` pour le front.
 
 ## Pour les animateurs
 
-Une solution de référence complète existe sur la branche `solution-commentaires` du dépôt. Ne pas la partager aux participants avant la fin de l'atelier. Elle date d'avant le passage à Postgres : elle stocke dans un fichier JSON.
+Une solution de référence complète existe sur la branche `solution-commentaires` du [dépôt des ateliers](https://github.com/viviencolas/ai-shift-sdlc-workshop). Ne la partagez pas aux participants avant la fin de l'atelier. Elle date d'avant le passage à Postgres et stocke ses données dans un fichier JSON.
 
 ## Suivi
 
-Une PR par story, qui référence la clé Jira (`AS2-…`) ; voir le [guide](../guide-participant/index.html).
+On ouvre une pull request par story, en citant sa clé Jira (`AS2-…`). Les conventions sont décrites dans le [guide participant](https://viviencolas.github.io/ai-shift-sdlc-workshop/guide-participant/index.html#conventions).
 
 ## Crédits
 
