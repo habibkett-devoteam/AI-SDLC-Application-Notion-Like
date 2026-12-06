@@ -1,11 +1,12 @@
 # Application « notion like »
 
 > **Ce dépôt sert à la semaine d'ateliers AI SDLC, du 7 au 11 décembre 2026.**
-> Il contient uniquement le code de l'application « notion like », le produit fil rouge des ateliers. Les supports des ateliers (guide, kits, consignes) se trouvent dans un autre dépôt.
+> Il contient le code de l'application « notion like », le produit fil rouge des ateliers, ainsi qu'un petit site de présentation dans `docs/`. Les supports des ateliers (guide, kits, consignes) se trouvent dans un autre dépôt.
 >
 > - Dépôt des ateliers : [viviencolas/ai-shift-sdlc-workshop](https://github.com/viviencolas/ai-shift-sdlc-workshop)
 > - Guide participant : [viviencolas.github.io/ai-shift-sdlc-workshop](https://viviencolas.github.io/ai-shift-sdlc-workshop/)
-> - Présentation fonctionnelle du produit : [PRODUIT.md](PRODUIT.md)
+> - Site de la semaine (déroulé des ateliers) : [viviencolas.github.io/AI-SDLC-Application-Notion-Like](https://viviencolas.github.io/AI-SDLC-Application-Notion-Like/)
+> - Présentation fonctionnelle du produit : [produit.html](https://viviencolas.github.io/AI-SDLC-Application-Notion-Like/produit.html)
 > - Démo en ligne : [notion-like-theta.vercel.app](https://notion-like-theta.vercel.app)
 
 ## Présentation
@@ -16,7 +17,7 @@ L'application est un petit éditeur de type Notion : des **pages imbriquées** f
 - **Réordonner** : on glisse la poignée ⋮⋮, on passe par son menu (Monter, Descendre, Dupliquer, Transformer en…, Supprimer), ou on utilise Ctrl/⌘ + Maj + ↑/↓.
 - **Corbeille** : une page y part avec ses sous-pages ; on peut ensuite la restaurer ou la supprimer définitivement depuis la corbeille.
 
-La description détaillée de l'écran, des règles et des limites du produit se trouve dans [PRODUIT.md](PRODUIT.md).
+La description détaillée de l'écran, des règles et des limites du produit se trouve sur la page [« Notre produit »](https://viviencolas.github.io/AI-SDLC-Application-Notion-Like/produit.html) du site de la semaine.
 
 **Stack technique** : Node 20 ou plus (testé avec Node 22), TypeScript, un serveur `node:http` sans framework en local et un front TypeScript sans framework. Les données sont stockées dans **Postgres** : Neon sur Vercel, et PGlite (un Postgres embarqué) en local. Les dépendances se limitent à `pg`, plus `@electric-sql/pglite` en développement uniquement. L'application n'utilise aucune clé et ne stocke aucune donnée personnelle.
 
@@ -86,6 +87,16 @@ npm run smoke -- https://<projet>.vercel.app
 
 Le script crée une page et une sous-page, les relit, les modifie, puis passe par la corbeille (mise à la corbeille, restauration, suppression définitive). Il s'arrête à la première erreur, avec un code de sortie non nul. Pour finir, ouvrez l'URL dans deux navigateurs : une page créée dans l'un doit apparaître dans l'autre après rechargement.
 
+## Site de la semaine (GitHub Pages)
+
+Le dossier `docs/` contient un petit site statique, indépendant de l'application : `index.html` présente le contexte et le déroulé de la semaine, et `produit.html` présente le produit « notion like ». GitHub Pages le publie depuis la branche `main`, dossier `/docs`, à l'adresse https://viviencolas.github.io/AI-SDLC-Application-Notion-Like/. Le fichier `docs/.nojekyll` désactive le traitement Jekyll, et `docs/` est exclu des déploiements Vercel par `.vercelignore`.
+
+Pour le consulter en local, il suffit de servir le dossier :
+
+```bash
+python3 -m http.server 8000 --directory docs   # puis ouvrir http://localhost:8000
+```
+
 ## Architecture
 
 ```
@@ -116,7 +127,7 @@ scripts/migrate.mjs   Applique les migrations sur Postgres au build
 scripts/smoke.mjs     Test de fumée d'un déploiement (npm run smoke -- <url>)
 public/               index.html et style.css ; le front compilé va dans public/js/
 tests/                Tests node:test : modèle de page, API, règles de l'éditeur (shortcuts.test.ts)
-docs/captures/        Captures d'écran utilisées par PRODUIT.md
+docs/                 Site statique de la semaine publié par GitHub Pages (index.html, produit.html, captures/), sans lien avec l'application
 ```
 
 Voici le parcours d'une requête : `handler.ts` lit la requête et appelle une fonction de `pages.ts`, qui valide l'entrée (`shared/validation.ts`) puis interroge la base avec `sql()`. Les erreurs sont des `HttpError`, renvoyées en JSON sous la forme `{ "error": "…" }`.

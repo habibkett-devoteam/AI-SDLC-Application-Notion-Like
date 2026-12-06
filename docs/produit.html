@@ -1,0 +1,186 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notre produit « notion like » · Ateliers AI SDLC</title><meta name="description" content="Présentation du produit existant « notion like » : ce qu’il fait, comment il est construit et ce qu’il ne fait pas encore."><meta name="theme-color" content="#3c3c3a"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233c3c3a'/%3E%3Ctext x='10' y='46' font-family='Arial' font-size='40' font-weight='bold' fill='%23f8485e'%3Eai%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"></head><body data-store="ai-sdlc-site-produit"><a class="skip" href="#main">Aller au contenu</a><header class="topbar"><a class="brand" href="index.html"><img src="logo.png" alt="Devoteam" class="brand-logo" width="320" height="101"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">Agentic SDLC <small>/ Ateliers AI SDLC</small></span></a><nav class="topright" aria-label="Liens"><a href="index.html">La semaine</a><a href="produit.html">Le produit</a><a href="https://github.com/viviencolas/AI-SDLC-Application-Notion-Like" target="_blank" rel="noopener">Code source ↗</a><a href="https://notion-like-theta.vercel.app" target="_blank" rel="noopener">Application en ligne ↗</a></nav></header><div class="layout"><aside class="sidebar"><button class="sidehead" id="toc-toggle" aria-expanded="false" aria-controls="toc">Sommaire ▾</button><nav id="toc" class="toc2" aria-label="Sommaire"><span class="toc-head">Le site</span><a class="toc-sec" href="index.html">La semaine</a><a class="toc-sec" href="produit.html" aria-current=page>Le produit « notion like »</a><span class="toc-head">Sur cette page</span><a class="toc-sec" href="#pourquoi" data-nav="pourquoi" title="Pourquoi cette page">Pourquoi cette page</a><a class="toc-sec" href="#essentiel" data-nav="essentiel" title="Le produit en bref">Le produit en bref</a><a class="toc-sec" href="#visite" data-nav="visite" title="Visite guidée de l’écran">Visite guidée de l’écran</a><a class="toc-sec" href="#blocs" data-nav="blocs" title="Les blocs et leurs raccourcis">Les blocs et leurs raccourcis</a><a class="toc-sec" href="#pages" data-nav="pages" title="Pages, sous-pages et corbeille">Pages, sous-pages et corbeille</a><a class="toc-sec" href="#essayer" data-nav="essayer" title="Prise en main en dix minutes">Prise en main en dix minutes</a><a class="toc-sec" href="#limites" data-nav="limites" title="Ce que le produit ne fait pas">Ce que le produit ne fait pas</a><a class="toc-sec" href="#vocabulaire" data-nav="vocabulaire" title="Le vocabulaire du produit">Le vocabulaire du produit</a><a class="toc-sec" href="#semaine" data-nav="semaine" title="Comment l’utiliser chaque jour">Comment l’utiliser chaque jour</a><a class="toc-sec" href="#style" data-nav="style" title="Repères de style pour le prototype">Repères de style pour le prototype</a><a class="toc-sec" href="#technique" data-nav="technique" title="Côté technique">Côté technique</a><a class="toc-sec" href="#ressources" data-nav="ressources" title="Ressources">Ressources</a></nav><div class="sidebottom"><strong>Liens utiles</strong><p><a href="https://notion-like-theta.vercel.app" target="_blank" rel="noopener">L’application en ligne ↗</a><br><a href="https://github.com/viviencolas/AI-SDLC-Application-Notion-Like" target="_blank" rel="noopener">Le code de l’application ↗</a></p></div></aside><main class="article" id="main"><div id="top" class="breadcrumb">Ateliers AI SDLC <span>›</span> Le produit</div>
+<nav class="daynav" aria-label="Navigation du site"><a href="index.html">La semaine</a><a href="produit.html" aria-current=page>Le produit</a><a href="https://notion-like-theta.vercel.app" target="_blank" rel="noopener">Application en ligne ↗</a><a href="https://github.com/viviencolas/AI-SDLC-Application-Notion-Like" target="_blank" rel="noopener">Code source ↗</a></nav>
+<section class="hero" aria-labelledby="hero-title"><div class="hero-content"><div class="eyebrow">Ateliers AI SDLC / Le produit de la semaine</div><h1 id="hero-title">Notre produit existant,<br><span class="hero-emphasis">« notion like ».</span></h1><p>Pendant cinq jours, vous faites évoluer un vrai produit, déjà en ligne. Cette page le présente : ce qu’il sait faire, comment il est construit, et ce qu’il ne sait pas encore faire.</p></div></section>
+<p><strong>Le produit · fiche rapide</strong><br>Un éditeur de pages imbriquées, fait de blocs<br>En ligne : <a href="https://notion-like-theta.vercel.app" target="_blank" rel="noopener">notion-like-theta.vercel.app</a> · sans compte, sans commentaires</p>
+<blockquote class="notebox"><p><strong>À lire une fois, à garder ouvert toute la semaine</strong><br>Les jours 1 à 4 s’appuient sur le produit tel qu’il est aujourd’hui, le jour 5 le modifie. Dix minutes de lecture et de prise en main évitent de proposer des stories qui existent déjà, ou qui ne tiennent pas compte de l’existant.</p></blockquote>
+
+<section class="chapter" aria-labelledby="pourquoi"><h2 id="pourquoi">Pourquoi cette page</h2><p class="section-meta">LE CONTEXTE COMMUN</p>
+<p>Dans un vrai projet, on ne part presque jamais d’une page blanche : on fait évoluer un produit qui a déjà des utilisateurs, des écrans, des règles et du code. L’atelier reproduit cette situation. Notre produit s’inspire des usages de <strong>Notion</strong> : un espace de travail où l’on écrit des pages, que l’on range dans une arborescence, et dont le contenu est fait de blocs.</p>
+<p>Il est volontairement <strong>simple et incomplet</strong>. Il sait faire assez de choses pour paraître réel, et il lui manque assez de choses pour que chaque participant trouve de quoi l’enrichir. Il n’a ni connexion, ni compte, ni commentaires, et il n’est ni une copie ni un produit de Notion : les icônes viennent de la bibliothèque libre Lucide, et aucun logo ni élément de Notion n’est repris.</p>
+<ul><li><strong>Vous êtes utilisateur</strong> : vous apprenez à vous en servir, pour savoir de quoi parlent vos stories.</li><li><strong>Vous êtes product owner ou analyste</strong> : vous écrivez des stories qui citent des écrans et des comportements qui existent vraiment.</li><li><strong>Vous êtes développeur ou testeur</strong> : vous savez où le code vit et ce que vos tests doivent protéger.</li></ul></section>
+
+<section class="chapter" aria-labelledby="essentiel"><h2 id="essentiel">Le produit en bref</h2><p class="section-meta">FICHE D’IDENTITÉ</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Question</th><th scope="col">Réponse</th></tr></thead><tbody>
+<tr><td>Qu’est-ce que c’est ?</td><td>Un éditeur de <strong>pages</strong> imbriquées (une page peut contenir des sous-pages), dont le contenu est une suite de <strong>blocs</strong> : titres, listes, cases à cocher, citations, code…</td></tr>
+<tr><td>Où le voir ?</td><td><a href="https://notion-like-theta.vercel.app" target="_blank" rel="noopener">https://notion-like-theta.vercel.app</a>, ouvert à tous, sans connexion.</td></tr>
+<tr><td>Qui l’utilise ?</td><td>Une seule catégorie d’utilisateur, anonyme. Il n’existe ni compte, ni rôle, ni droit d’accès : <strong>toute personne qui a l’adresse voit et modifie les mêmes pages</strong>.</td></tr>
+<tr><td>Où sont les données ?</td><td>Dans une base <strong>Postgres</strong> (Neon en ligne). Chaque page est une ligne, ses blocs sont enregistrés avec elle.</td></tr>
+<tr><td>Comment est-il construit ?</td><td>TypeScript de bout en bout, un serveur sans framework et un front sans framework. Aucune clé, aucune donnée personnelle.</td></tr>
+<tr><td>Où est le code ?</td><td>Dans le dépôt <a href="https://github.com/viviencolas/AI-SDLC-Application-Notion-Like" target="_blank" rel="noopener">AI-SDLC-Application-Notion-Like</a>, qui héberge aussi ce site. Son README détaille l’architecture ; l’animateur du jour 5 indique le dépôt de travail pour l’implémentation.</td></tr>
+<tr><td>Comment est-il publié ?</td><td>Sur Vercel : chaque modification fusionnée dans <code>main</code> met le site à jour, et chaque branche a son aperçu.</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" aria-labelledby="visite"><h2 id="visite">Visite guidée de l’écran</h2><p class="section-meta">NEUF REPÈRES À CONNAÎTRE</p>
+<p>Ouvrez le produit en parallèle. L’écran se compose d’une <strong>barre latérale</strong> à gauche et de la <strong>page</strong> à droite. Les repères numérotés ci-dessous sont repris dans le tableau.</p>
+<figure class="figure"><img src="captures/produit-ecran-annote.png" alt="Capture de l’écran du produit : une page « Compte rendu de sprint » avec couverture, icône, titre et blocs ; neuf repères numérotés sur la barre latérale et la page." width="1280" height="800"><figcaption>Une page ouverte dans le produit, avec les neuf repères du tableau.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Repère</th><th scope="col">Élément</th><th scope="col">À quoi il sert</th></tr></thead><tbody>
+<tr><td>1</td><td>En-tête d’espace de travail</td><td>Nom de l’espace (« Atelier AI SDLC »). Il est fixe : il n’y a qu’un seul espace.</td></tr>
+<tr><td>2</td><td>Recherche et Nouvelle page</td><td><strong>Recherche</strong> (aussi <span class="kbd">Ctrl</span> + <span class="kbd">K</span>, ou <span class="kbd">⌘</span> + <span class="kbd">K</span>) cherche dans les <em>titres</em> des pages, sans tenir compte des accents ni des majuscules. Sans saisie, elle propose les pages modifiées récemment. <strong>Nouvelle page</strong> crée une page à la racine.</td></tr>
+<tr><td>3</td><td>Arborescence « Espace de travail »</td><td>Toutes les pages, rangées en arbre. Flèche pour déplier ou replier, emoji devant chaque titre. Au survol d’une ligne : <strong>+</strong> ajoute une sous-page, la poubelle place la page dans la corbeille. Les pages dépliées sont mémorisées dans votre navigateur.</td></tr>
+<tr><td>4</td><td>Modèles et Corbeille</td><td><strong>Modèles</strong> : quatre pages types à copier. <strong>Corbeille</strong> : les pages supprimées, que l’on restaure ou supprime pour de bon.</td></tr>
+<tr><td>5</td><td>Fil d’Ariane et état d’enregistrement</td><td>Chemin de la page (chaque étape est cliquable) et mention « Enregistrement… » puis « Enregistré ». <strong>Il n’y a pas de bouton « Enregistrer »</strong> : tout est enregistré automatiquement environ une demi-seconde après la dernière frappe.</td></tr>
+<tr><td>6</td><td>Couverture</td><td>Bandeau décoratif, au choix parmi six dégradés. Au survol : « Changer la couverture » ou « Retirer ».</td></tr>
+<tr><td>7</td><td>Icône de la page</td><td>Un emoji, choisi dans une grille (avec « Aléatoire » et « Retirer »). Sans icône, la page affiche une icône de fichier. Au survol de l’en-tête de page, « Ajouter une icône » et « Ajouter une couverture » apparaissent.</td></tr>
+<tr><td>8</td><td>Titre</td><td>Grand titre modifiable. Une page sans titre s’affiche « Sans titre ». <span class="kbd">Entrée</span> passe au premier bloc.</td></tr>
+<tr><td>9</td><td>Blocs</td><td>Le contenu. Au survol d’un bloc, deux poignées apparaissent à sa gauche : <strong>+</strong> (ajouter un bloc dessous) et <strong>⋮⋮</strong> (glisser pour déplacer, cliquer pour le menu).</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" aria-labelledby="blocs"><h2 id="blocs">Les blocs et leurs raccourcis</h2><p class="section-meta">DOUZE TYPES DE BLOCS</p>
+<p>Un bloc se crée en tapant <strong>« / »</strong> dans une ligne vide, puis en choisissant dans le menu (flèches, <span class="kbd">Entrée</span>, ou clic). Taper après le « / » filtre la liste (« / titre », « / case »). Les raccourcis Markdown transforment une ligne au moment où l’on tape le motif au tout début.</p>
+<figure class="figure"><img src="captures/produit-menu-slash.png" alt="Capture du menu « / » ouvert sous une ligne vide, avec les types Texte, Titre 1, Titre 2, Titre 3, Liste à puces et Liste numérotée." width="1280" height="800"><figcaption>Le menu « / » : douze types de blocs, filtrables en tapant.</figcaption></figure>
+<div class="table-wrap"><table><thead><tr><th scope="col">Bloc</th><th scope="col">Raccourci</th><th scope="col">Comportement</th></tr></thead><tbody>
+<tr><td>Texte</td><td>—</td><td>Bloc par défaut.</td></tr>
+<tr><td>Titre 1, 2, 3</td><td><code># </code> · <code>## </code> · <code>### </code></td><td>Trois niveaux de titre de section.</td></tr>
+<tr><td>Liste à puces</td><td><code>- </code> ou <code>* </code></td><td><span class="kbd">Entrée</span> crée une puce de plus ; <span class="kbd">Entrée</span> sur une puce vide revient à du texte.</td></tr>
+<tr><td>Liste numérotée</td><td><code>1. </code> ou <code>1) </code></td><td>La numérotation suit les éléments consécutifs et repart à 1 après un autre bloc.</td></tr>
+<tr><td>Case à cocher</td><td><code>[] </code> ou <code>[ ] </code></td><td>Cliquer coche la case ; le texte est alors barré et grisé.</td></tr>
+<tr><td>Bascule</td><td>—</td><td>Une ligne avec une flèche qui déplie ou replie un texte masqué.</td></tr>
+<tr><td>Citation</td><td><code>&gt; </code></td><td>Trait vertical à gauche, texte un peu plus grand.</td></tr>
+<tr><td>Encadré</td><td>—</td><td>Texte sur fond gris avec une icône ; cliquer l’icône en change (six choix).</td></tr>
+<tr><td>Séparateur</td><td><code>---</code></td><td>Ligne horizontale. Un bloc de texte vide est ajouté dessous.</td></tr>
+<tr><td>Code</td><td><code>```</code> + espace</td><td>Police à chasse fixe ; <span class="kbd">Entrée</span> ajoute une ligne dans le bloc au lieu d’en créer un.</td></tr>
+</tbody></table></div>
+<figure class="figure"><img src="captures/produit-blocs.png" alt="Capture d’une page montrant des titres, une liste numérotée, des cases à cocher, une puce, un encadré, une bascule, une citation, un séparateur et un bloc de code." width="1280" height="800"><figcaption>Les types de blocs sur une même page. Les poignées + et ⋮⋮ apparaissent au survol.</figcaption></figure>
+<h3>Organiser et réordonner les blocs</h3>
+<ul><li><strong>Glisser-déposer</strong> la poignée ⋮⋮ vers un autre endroit ; un trait bleu indique où le bloc tombera.</li><li><strong>Menu ⋮⋮</strong> (un clic) : Supprimer, Dupliquer, Monter, Descendre, et « Transformer en » un autre type.</li><li><strong>Clavier</strong> : <span class="kbd">Ctrl</span> + <span class="kbd">Maj</span> + <span class="kbd">↑</span> ou <span class="kbd">↓</span> (<span class="kbd">⌘</span> sur Mac) déplace le bloc ; <span class="kbd">↑</span> et <span class="kbd">↓</span> aux bords d’un bloc passent au voisin ; <span class="kbd">Retour arrière</span> au début d’un bloc le transforme en texte, puis le fusionne avec le précédent.</li><li>Le texte est toujours du <strong>texte brut</strong> : un collage de texte formaté perd sa mise en forme.</li></ul></section>
+
+<section class="chapter" aria-labelledby="pages"><h2 id="pages">Pages, sous-pages et corbeille</h2><p class="section-meta">LES RÈGLES DU PRODUIT</p>
+<h3>Créer et ranger</h3>
+<ul><li><strong>Nouvelle page</strong> crée une page à la racine ; le <strong>+</strong> d’une ligne de l’arborescence crée une <strong>sous-page</strong>. Il n’y a pas de limite de profondeur affichée.</li><li>Une page neuve est vide, sans titre, et s’ouvre directement sur le titre.</li><li>Les pages s’affichent dans l’ordre où elles ont été créées. Il n’est pas possible de les réordonner ni de les déplacer sous un autre parent.</li><li>Les <strong>modèles</strong> (Notes de réunion, Liste de tâches, Document de projet, Journal) créent une page déjà remplie, avec son icône. Elle est ensuite indépendante du modèle.</li></ul>
+<figure class="figure"><img src="captures/produit-modeles.png" alt="Capture de la fenêtre Modèles avec quatre cartes : Notes de réunion, Liste de tâches, Document de projet et Journal." width="1280" height="800"><figcaption>Les quatre modèles proposés.</figcaption></figure>
+<h3>Rechercher</h3>
+<p>La recherche porte sur les <strong>titres</strong> uniquement, pas sur le contenu des blocs. Les résultats indiquent le chemin de la page quand elle est dans une sous-page.</p>
+<figure class="figure"><img src="captures/produit-recherche.png" alt="Capture de la fenêtre de recherche avec le mot « plan » saisi et un résultat, Plan de lancement." width="1280" height="800"><figcaption>La recherche rapide.</figcaption></figure>
+<h3>La corbeille : les règles à connaître</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Action</th><th scope="col">Ce qui se passe</th></tr></thead><tbody>
+<tr><td>Placer une page dans la corbeille</td><td>La page <strong>et toutes ses sous-pages</strong> quittent l’arborescence. Dans la corbeille, seule la page supprimée est listée, ses sous-pages la suivent.</td></tr>
+<tr><td>Ouvrir une page de la corbeille</td><td>Elle s’affiche en <strong>lecture seule</strong>, sous un bandeau « Cette page est dans la corbeille » avec « Restaurer la page » et « Supprimer définitivement ».</td></tr>
+<tr><td>Restaurer</td><td>La page et ses sous-pages reviennent à leur place. Si le parent d’une sous-page est lui-même dans la corbeille, la sous-page restaurée <strong>remonte à la racine</strong>.</td></tr>
+<tr><td>Supprimer définitivement</td><td>Possible <strong>uniquement depuis la corbeille</strong>, après confirmation. La page et ses sous-pages sont effacées, sans retour possible.</td></tr>
+<tr><td>Ajouter une sous-page à une page supprimée</td><td>Refusé : le parent doit exister et ne pas être dans la corbeille.</td></tr>
+</tbody></table></div>
+<figure class="figure"><img src="captures/produit-corbeille.png" alt="Capture de la fenêtre Corbeille avec un champ de filtre et deux pages supprimées, chacune avec les boutons Restaurer et Supprimer définitivement." width="1280" height="800"><figcaption>La corbeille : filtrer, restaurer, supprimer définitivement.</figcaption></figure>
+<h3>Trois pages d’exemple</h3>
+<p>Un espace neuf contient « <strong>Bienvenue</strong> » (qui montre chaque type de bloc), sa sous-page « <strong>Raccourcis clavier</strong> », et « <strong>Plan de lancement</strong> ». Elles servent de repères, mais n’importe qui peut les modifier ou les supprimer.</p></section>
+
+<section class="chapter" aria-labelledby="essayer"><h2 id="essayer">Prise en main en dix minutes</h2><p class="section-meta">À FAIRE AVANT LE JOUR 1</p>
+<p>Comptez dix minutes. Aucune installation : un navigateur suffit.</p>
+<div class="step"><h3>Exercice · Votre première page</h3>
+<ol><li>Ouvrez <a href="https://notion-like-theta.vercel.app" target="_blank" rel="noopener">notion-like-theta.vercel.app</a> et lisez la page « Bienvenue ».</li><li>Cliquez sur <strong>Nouvelle page</strong>, tapez un titre commençant par vos initiales (par exemple « VC · Essai »), puis <span class="kbd">Entrée</span>.</li><li>Ajoutez une icône et une couverture depuis l’en-tête de la page.</li><li>Tapez <code>/</code>, choisissez <strong>Titre 1</strong>, écrivez un titre. Faites de même avec une <strong>Case à cocher</strong>, puis essayez les raccourcis <code># </code>, <code>- </code> et <code>[] </code>.</li><li>Déplacez un bloc avec la poignée <strong>⋮⋮</strong>, puis avec <strong>Monter</strong> / <strong>Descendre</strong> dans son menu.</li><li>Ajoutez une <strong>sous-page</strong> depuis la ligne de votre page dans la barre latérale, puis retrouvez-la avec la <strong>recherche</strong>.</li><li>Placez votre page dans la <strong>corbeille</strong>, ouvrez la corbeille, restaurez-la, puis supprimez-la définitivement.</li><li>Rechargez la page du navigateur : vos modifications (tant qu’elles n’ont pas été supprimées) sont toujours là.</li></ol></div>
+<label class="check"><input type="checkbox" data-check="produit-page"><span>J’ai créé une page avec une icône, une couverture et plusieurs types de blocs.</span></label>
+<label class="check"><input type="checkbox" data-check="produit-deplacer"><span>J’ai déplacé un bloc et créé une sous-page.</span></label>
+<label class="check"><input type="checkbox" data-check="produit-corbeille"><span>J’ai mis une page à la corbeille, puis je l’ai restaurée et supprimée définitivement.</span></label>
+<blockquote class="notebox"><p><strong>Un espace partagé, public et sans compte</strong><br>L’espace en ligne est partagé par tous ceux qui ouvrent l’adresse : vous verrez les pages des autres, et ils verront les vôtres. N’y saisissez <strong>aucune donnée personnelle ni confidentielle</strong>, préfixez vos pages de vos initiales, et supprimez-les en fin d’essai. Si deux personnes modifient la même page en même temps, la dernière sauvegarde l’emporte.</p></blockquote></section>
+
+<section class="chapter" aria-labelledby="limites"><h2 id="limites">Ce que le produit ne fait pas</h2><p class="section-meta">LE TERRAIN DE VOS STORIES</p>
+<p>Voici ce que le produit <strong>ne fait pas aujourd’hui</strong>. Ce n’est pas une liste de bugs : ce sont des choix de départ, et la matière première de vos signaux (jour 1) et de vos stories (jour 2). Avant de proposer une idée, vérifiez qu’elle ne figure pas déjà dans les sections précédentes.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Ce qui manque</th><th scope="col">Ce que cela donne aujourd’hui</th></tr></thead><tbody>
+<tr><td>Comptes et connexion</td><td>Aucun utilisateur identifié. Impossible de savoir qui a écrit ou modifié quoi, de réserver une page ou de limiter l’accès.</td></tr>
+<tr><td>Partage et droits</td><td>Pas de pages privées, pas de lecture seule, pas d’invitation : tout est visible et modifiable par tous.</td></tr>
+<tr><td>Commentaires</td><td>Aucun moyen de commenter une page ou un passage, d’y répondre ou de mentionner quelqu’un. Il n’existe pas non plus d’emplacement prévu à l’écran pour cela.</td></tr>
+<tr><td>Collaboration en temps réel</td><td>Chaque page est enregistrée en entier ; en cas de modification simultanée, la dernière sauvegarde écrase l’autre, sans alerte.</td></tr>
+<tr><td>Mise en forme du texte</td><td>Texte brut seulement : pas de gras, d’italique, de lien, de mention, de couleur.</td></tr>
+<tr><td>Images et fichiers</td><td>Pas de bloc image, pas de pièce jointe. La couverture se choisit parmi six dégradés, sans image personnelle.</td></tr>
+<tr><td>Recherche dans le contenu</td><td>La recherche ne regarde que les titres des pages.</td></tr>
+<tr><td>Organisation des pages</td><td>Pas de réordonnancement ni de déplacement de pages dans l’arborescence, pas de favoris.</td></tr>
+<tr><td>Historique</td><td>Pas de versions anciennes à retrouver, pas de journal des modifications.</td></tr>
+<tr><td>Import, export, impression</td><td>Aucun export (Markdown, PDF) ni import.</td></tr>
+<tr><td>Mobile</td><td>La barre latérale devient un tiroir sur petit écran, mais les poignées « + » et ⋮⋮ des blocs ne sont pas disponibles.</td></tr>
+<tr><td>Notifications</td><td>Aucune : ni message, ni courriel, ni indicateur de nouveauté.</td></tr>
+</tbody></table></div>
+<blockquote class="notebox"><p><strong>Limites techniques à respecter dans vos critères</strong><br>Un titre de page compte au plus 200 caractères, un bloc au plus 10 000, une page au plus 1 000 blocs, et l’espace au plus 1 000 pages. Les types de blocs autorisés sont les douze de la section précédente : tout autre type est refusé par le serveur.</p></blockquote></section>
+
+<section class="chapter" aria-labelledby="vocabulaire"><h2 id="vocabulaire">Le vocabulaire du produit</h2><p class="section-meta">PARLER LA MÊME LANGUE</p>
+<p>Employez ces mots dans vos epics, stories et critères d’acceptation : les agents et vos collègues s’en serviront pour retrouver le bon écran ou le bon code.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Terme</th><th scope="col">Définition</th></tr></thead><tbody>
+<tr><td>Espace de travail</td><td>L’ensemble des pages, affiché dans la barre latérale. Il n’y en a qu’un.</td></tr>
+<tr><td>Page</td><td>L’unité de contenu : un titre, une icône et une couverture facultatives, et des blocs.</td></tr>
+<tr><td>Sous-page</td><td>Une page rangée sous une autre. Elle suit son parent dans la corbeille.</td></tr>
+<tr><td>Bloc</td><td>Une ligne de contenu d’un type donné (texte, titre, liste, case à cocher…).</td></tr>
+<tr><td>Menu « / »</td><td>La liste des types de blocs qui s’ouvre quand on tape « / ».</td></tr>
+<tr><td>Poignée</td><td>Les deux boutons à gauche d’un bloc, au survol : « + » (ajouter) et ⋮⋮ (déplacer, menu).</td></tr>
+<tr><td>Icône</td><td>L’emoji d’une page, affiché dans l’arborescence, le fil d’Ariane et en grand sur la page.</td></tr>
+<tr><td>Couverture</td><td>Le bandeau en haut d’une page, choisi parmi six dégradés.</td></tr>
+<tr><td>Modèle</td><td>Une page type, copiée pour créer une nouvelle page.</td></tr>
+<tr><td>Corbeille</td><td>Le lieu où vont les pages supprimées, avant une suppression définitive.</td></tr>
+<tr><td>Fil d’Ariane</td><td>Le chemin de la page en haut de l’écran, de la racine à la page courante.</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" aria-labelledby="semaine"><h2 id="semaine">Comment l’utiliser chaque jour</h2><p class="section-meta">DU JOUR 1 AU JOUR 5</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Jour</th><th scope="col">Ce que le produit vous apporte</th><th scope="col">Ce que vous en faites</th></tr></thead><tbody>
+<tr><td>Jour 1 · Discover</td><td>Un produit réel à observer, avec des manques évidents (section « Ce que le produit ne fait pas »).</td><td>Vous partez de ce que vous constatez en l’utilisant pour nourrir vos signaux, puis votre epic : le problème, pour qui, et la réussite attendue.</td></tr>
+<tr><td>Jour 2 · Specify</td><td>Le vocabulaire et les règles d’aujourd’hui.</td><td>Vous écrivez des stories qui disent ce qui change <em>par rapport à l’existant</em>, avec le vocabulaire du produit et des critères d’acceptation qui ne contredisent pas les règles actuelles (par exemple celles de la corbeille).</td></tr>
+<tr><td>Jour 3 · Prototype</td><td>Un écran et des repères de style (section « Repères de style »).</td><td>Vous dessinez les nouveaux écrans comme s’ils faisaient partie du produit : même barre latérale, mêmes espacements, mêmes icônes.</td></tr>
+<tr><td>Jour 4 · Quality</td><td>Des comportements existants à protéger.</td><td>Vous testez la nouveauté <em>et</em> vérifiez que l’existant ne casse pas : corbeille avec sous-pages, titre vide, réordonnancement des blocs, rechargement.</td></tr>
+<tr><td>Jour 5 · Code</td><td>Une base de code courte et organisée (section « Côté technique »).</td><td>Vous la modifiez par petits pas, avec des migrations additives et des tests qui passent.</td></tr>
+</tbody></table></div>
+<h3>Trois réflexes à adopter</h3>
+<ul><li><strong>Vérifier avant de proposer</strong> : ouvrez le produit et regardez si la fonctionnalité existe, même en partie.</li><li><strong>Décrire le changement, pas le produit</strong> : une story précise ce qui est ajouté ou modifié, et laisse intact tout le reste.</li><li><strong>Citer l’endroit</strong> : « dans la barre latérale », « dans le menu ⋮⋮ d’un bloc », « sur la page, sous le titre ». Les agents du kit relient la story au code et au design avec ces repères.</li></ul></section>
+
+<section class="chapter" aria-labelledby="style"><h2 id="style">Repères de style pour le prototype</h2><p class="section-meta">CE QU’UN NOUVEL ÉCRAN DOIT RESPECTER</p>
+<p>Le produit reprend l’allure sobre de Notion. Un écran nouveau doit se fondre dedans. Voici les repères à utiliser dans Figma.</p>
+<div class="swatches" aria-label="Couleurs du produit">
+<span class="swatch"><i style="background:#37352f"></i>Texte <code>#37352f</code></span>
+<span class="swatch"><i style="background:#f7f7f5"></i>Barre latérale <code>#f7f7f5</code></span>
+<span class="swatch"><i style="background:rgba(55,53,47,.08)"></i>Survol <code>55,53,47 · 8 %</code></span>
+<span class="swatch"><i style="background:#2383e2"></i>Accent <code>#2383e2</code></span>
+<span class="swatch"><i style="background:#eb5757"></i>Danger <code>#eb5757</code></span>
+<span class="swatch"><i style="background:#f1f1ef"></i>Encadré <code>#f1f1ef</code></span>
+</div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Élément</th><th scope="col">Repère</th></tr></thead><tbody>
+<tr><td>Police</td><td>Police système (Segoe UI, San Francisco ou équivalent), corps à 16 px.</td></tr>
+<tr><td>Titre de page</td><td>40 px, gras, texte <code>#37352f</code>.</td></tr>
+<tr><td>Largeur du contenu</td><td>Environ 708 px, centré ; barre latérale de 240 px.</td></tr>
+<tr><td>Survols</td><td>Discrets : un voile gris très léger, jamais une couleur vive. L’accent bleu est réservé aux cases cochées, aux sélections et au bouton principal.</td></tr>
+<tr><td>Icônes</td><td>Bibliothèque libre <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (traits fins, arrondis), plus des emoji pour les pages. Pas de logo ni d’élément propriétaire de Notion.</td></tr>
+<tr><td>Fenêtres et menus</td><td>Coins arrondis, ombre légère, fond blanc ; fenêtre centrée pour la recherche, les modèles et la corbeille.</td></tr>
+<tr><td>Langue</td><td>Interface en français, avec des libellés courts (« Nouvelle page », « Corbeille », « Restaurer »).</td></tr>
+</tbody></table></div></section>
+
+<section class="chapter" aria-labelledby="technique"><h2 id="technique">Côté technique</h2><p class="section-meta">POUR LES PROFILS DÉVELOPPEURS</p>
+<p>Cette section s’adresse surtout au jour 5, mais elle aide aussi à écrire des stories réalistes. Le README du dépôt fait foi : <a href="https://github.com/viviencolas/AI-SDLC-Application-Notion-Like#readme" target="_blank" rel="noopener"><code>AI-SDLC-Application-Notion-Like</code></a>.</p>
+<h3>Lancer en local</h3>
+<div class="codewrap"><div class="codebar"><span>Terminal</span><button class="copy-btn" type="button">Copier</button></div><pre><code>git clone https://github.com/viviencolas/AI-SDLC-Application-Notion-Like
+cd AI-SDLC-Application-Notion-Like
+npm install
+npm run dev        # http://localhost:3000, base locale créée au premier démarrage
+npm test           # tests, avec une base jetable en mémoire
+npm run typecheck  # vérification des types, serveur et front</code></pre></div>
+<p>Il faut Node 20 ou plus (testé avec la version 22). En local, la base est un Postgres embarqué (PGlite) dans le dossier <code>data/</code> : supprimez-le pour repartir d’un espace neuf.</p>
+<h3>Où se trouve quoi</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Dossier</th><th scope="col">Contenu</th></tr></thead><tbody>
+<tr><td><code>src/shared/</code></td><td>Le modèle de données (<code>types.d.ts</code>) et la validation des titres, icônes, couvertures et blocs (<code>validation.ts</code>), partagés par le serveur et les tests.</td></tr>
+<tr><td><code>src/server/</code></td><td>Les routes de l’API (<code>handler.ts</code>), les règles métier et le SQL (<code>pages.ts</code>) et l’accès à la base (<code>db.ts</code>).</td></tr>
+<tr><td><code>src/client/</code></td><td>L’interface : écran de page (<code>app.ts</code>), barre latérale (<code>sidebar.ts</code>), éditeur de blocs (<code>editor.ts</code>), règles de l’éditeur (<code>shortcuts.ts</code>), fenêtres (<code>modals.ts</code>), modèles (<code>templates.ts</code>) et icônes (<code>icons.ts</code>).</td></tr>
+<tr><td><code>public/</code></td><td><code>index.html</code> et <code>style.css</code>, où se trouvent les couleurs et les espacements.</td></tr>
+<tr><td><code>migrations/</code></td><td>Le schéma de la base, en fichiers SQL numérotés.</td></tr>
+<tr><td><code>tests/</code></td><td>Les tests : modèle de page, API et règles de l’éditeur.</td></tr>
+<tr><td><code>api/</code>, <code>vercel.json</code></td><td>Les fonctions et la configuration utilisées pour la publication sur Vercel.</td></tr>
+</tbody></table></div>
+<h3>Le modèle de données</h3>
+<p>Une page (table <code>pages</code>) porte : un <code>title</code>, une <code>icon</code> (emoji) et une <code>cover</code> (une des six couvertures), un <code>parent_id</code> (la page parente, vide à la racine), une <code>position</code> (rang parmi les pages sœurs), un <code>trashed_at</code> (date de mise à la corbeille, vide si la page est active) et ses <code>blocks</code>. Les blocs forment un tableau ordonné ; chacun a un <code>id</code>, un <code>type</code> et un <code>text</code>, plus <code>checked</code> pour une case, <code>body</code> pour une bascule et <code>icon</code> pour un encadré.</p>
+<h3>L’API</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Méthode</th><th scope="col">Route</th><th scope="col">Effet</th></tr></thead><tbody>
+<tr><td>GET</td><td><code>/api/pages</code></td><td>Pages actives (identifiant, titre, icône, parent, rang, dates).</td></tr>
+<tr><td>GET</td><td><code>/api/pages?trashed=1</code></td><td>Pages dans la corbeille.</td></tr>
+<tr><td>POST</td><td><code>/api/pages</code></td><td>Crée une page ; titre, blocs, icône, couverture et parent sont facultatifs.</td></tr>
+<tr><td>GET</td><td><code>/api/pages/:id</code></td><td>Lit une page avec ses blocs.</td></tr>
+<tr><td>PUT</td><td><code>/api/pages/:id</code></td><td>Modifie titre, blocs, icône ou couverture ; <code>trashed: true</code> met la page et ses sous-pages à la corbeille, <code>trashed: false</code> les restaure.</td></tr>
+<tr><td>DELETE</td><td><code>/api/pages/:id</code></td><td>Supprime définitivement une page de la corbeille et ses sous-pages ; refusé (409) si elle n’y est pas.</td></tr>
+</tbody></table></div>
+<h3>Règles de l’équipe</h3>
+<ul><li><strong>Migrations additives</strong> : pour changer la base, ajoutez un nouveau fichier <code>migrations/NNN_nom.sql</code> qui crée des tables ou ajoute des colonnes. Ne modifiez jamais une migration déjà appliquée.</li><li><strong>Requêtes paramétrées</strong> : toutes les requêtes passent par la fonction <code>sql(texte, paramètres)</code>, valeurs en <code>$1</code>, <code>$2</code>…</li><li><strong>Aucun secret dans le dépôt</strong> : l’adresse de la base en ligne n’y figure jamais.</li><li><strong>Où ajouter une fonctionnalité</strong> : données → une migration et <code>types.d.ts</code> ; règles et SQL → un module à côté de <code>pages.ts</code> ; routes → <code>handler.ts</code> ; écran → <code>src/client/</code> ; test → un fichier <code>tests/*.test.ts</code>.</li></ul></section>
+
+<section class="chapter" aria-labelledby="ressources"><h2 id="ressources">Ressources</h2><p class="section-meta">À GARDER SOUS LA MAIN</p>
+<div class="resource-list"><a href="https://notion-like-theta.vercel.app" target="_blank" rel="noopener"><strong>Le produit en ligne</strong><span>Notion like, sans compte · à ouvrir en parallèle ↗</span></a><a href="https://github.com/viviencolas/AI-SDLC-Application-Notion-Like" target="_blank" rel="noopener"><strong>Le code du produit</strong><span>Dépôt <code>AI-SDLC-Application-Notion-Like</code> et son README ↗</span></a><a href="index.html"><strong>La semaine d’ateliers</strong><span>Le déroulé des cinq jours, du 7 au 11 décembre 2026</span></a></div></section>
+<footer class="footer">Ateliers AI SDLC · Agentic SDLC · semaine du 7 au 11 décembre 2026. Contenu repris du guide participant de la semaine.<br>Icônes du produit : <a href="https://lucide.dev" target="_blank" rel="noopener">Lucide</a> (licence ISC). <button id="print" type="button">Imprimer la page</button></footer></main></div><button class="floating" id="back-top" type="button">↑ Haut de page</button><div id="toast" role="status" aria-live="polite"></div><script src="site.js" defer></script></body></html>

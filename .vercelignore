@@ -4,3 +4,4 @@ dist
 public/js
 tests
 .env
+docs
