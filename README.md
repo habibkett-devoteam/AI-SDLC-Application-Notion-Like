@@ -16,6 +16,8 @@ L'application est un petit éditeur de type Notion : des **pages imbriquées** f
 - **Réordonner** : on glisse la poignée ⋮⋮, on passe par son menu (Monter, Descendre, Dupliquer, Transformer en…, Supprimer), ou on utilise Ctrl/⌘ + Maj + ↑/↓.
 - **Corbeille** : une page y part avec ses sous-pages ; on peut ensuite la restaurer ou la supprimer définitivement depuis la corbeille.
 
+**Deux versions du produit** : [Nova Notes](https://notes.nova-projects.net/) est notre version client, plus aboutie et plus stylée, accessible avec une connexion Google. Ce dépôt reste notre version de travail, le framework de fondation : son code et l'application déployée sur Vercel sont la base des ateliers de la semaine. La page produit compare les deux dans la section [« Deux versions du produit »](https://viviencolas.github.io/AI-SDLC-Application-Notion-Like/produit.html#versions).
+
 La description détaillée de l'écran, des règles et des limites du produit se trouve sur la page [« Notre produit »](https://viviencolas.github.io/AI-SDLC-Application-Notion-Like/produit.html) du site de la semaine.
 
 **Stack technique** : Node 20 ou plus (testé avec Node 22), TypeScript, un serveur `node:http` sans framework en local et un front TypeScript sans framework. Les données sont stockées dans **Postgres** : Neon sur Vercel, et PGlite (un Postgres embarqué) en local. Les dépendances se limitent à `pg`, plus `@electric-sql/pglite` en développement uniquement. L'application n'utilise aucune clé et ne stocke aucune donnée personnelle.
