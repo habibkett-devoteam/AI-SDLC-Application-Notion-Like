@@ -25,6 +25,8 @@ export const COVERS: readonly CoverKey[] = ["sunset", "ocean", "forest", "dusk",
 export const MAX_TITLE = 200;
 export const MAX_BLOCK_TEXT = 10000;
 export const MAX_BLOCKS = 1000;
+export const MAX_COMMENT = 2000;
+const MAX_AUTHOR = 100;
 const MAX_ICON = 16;
 
 function cleanText(value: unknown, label: string, max: number): string {
@@ -71,4 +73,28 @@ export function cleanBlocks(value: unknown, newId: () => string): Block[] {
     if (type === "callout") block.icon = cleanIcon(item.icon ?? null) ?? "💡";
     return block;
   });
+}
+
+export function normalizeLineEndings(value: string): string {
+  return value.replace(/\r\n?/g, "\n");
+}
+
+export function cleanCommentText(value: unknown): string {
+  if (typeof value !== "string") throw new ValidationError("Commentaire : texte attendu.");
+  const normalized = normalizeLineEndings(value);
+  if (normalized.trim().length === 0) {
+    throw new ValidationError("Les commentaires vides ne sont pas autorisés");
+  }
+  if (normalized.length > MAX_COMMENT) {
+    throw new ValidationError(`Commentaire : ${MAX_COMMENT} caractères maximum.`);
+  }
+  return normalized;
+}
+
+export function cleanCommentAuthor(value: unknown): string {
+  if (typeof value !== "string") throw new ValidationError("Nom : texte attendu.");
+  const author = value.trim();
+  if (author.length === 0) throw new ValidationError("Nom : obligatoire.");
+  if (author.length > MAX_AUTHOR) throw new ValidationError(`Nom : ${MAX_AUTHOR} caractères maximum.`);
+  return author;
 }
