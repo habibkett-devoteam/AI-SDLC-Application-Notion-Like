@@ -1236,3 +1236,133 @@ a {
 .search-input::-webkit-search-cancel-button {
   display: none;
 }
+
+/* ---------- Panneau de commentaires ---------- */
+
+.page-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.page-body .scroller {
+  flex: 1;
+  min-width: 0;
+}
+
+.comments-panel {
+  width: 300px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border);
+  background: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.comments-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.comments-empty {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.comments-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comment-item {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.comment-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.comment-author {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.comment-date {
+  font-size: 11px;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+.comment-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+}
+
+.comments-form {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comments-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.comments-input,
+.comments-textarea {
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.comments-error {
+  margin: 0;
+  font-size: 12px;
+  color: var(--danger);
+}
+
+.comments-submit {
+  align-self: flex-end;
+}
+
+@media (max-width: 960px) {
+  .page-body {
+    flex-direction: column;
+  }
+
+  .comments-panel {
+    width: auto;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}

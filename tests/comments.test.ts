@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { COMMENTS_UNAVAILABLE_ERROR, submitCommentDraft } from "../src/client/comments.js";
 import type { Comment, Page } from "../src/shared/types.js";
 import { cleanCommentAuthor, cleanCommentText, MAX_COMMENT, ValidationError } from "../src/shared/validation.js";
 
@@ -94,4 +95,25 @@ test("AC3 : publie sans troncature un commentaire de exactement 2 000 unités UT
   const listed = await call<Comment[]>("GET", `/api/pages/${pageId}/comments`);
   assert.equal(listed.status, 200);
   assert.equal(listed.data[0]?.text, expectedText);
+});
+
+test("AC5 : échec du service d'enregistrement affiche le message exact, conserve le texte saisi et n'ajoute aucun commentaire", async () => {
+  const draftText = "Commentaire important à ne pas perdre";
+  const initial = {
+    author: "Hugo",
+    text: draftText,
+    comments: [] as Comment[],
+    error: null as string | null,
+  };
+
+  const next = await submitCommentDraft(initial, {
+    create: async () => {
+      throw new Error("500 Internal Server Error");
+    },
+  });
+
+  assert.equal(next.error, COMMENTS_UNAVAILABLE_ERROR);
+  assert.equal(next.error, "le service d'enregistrement des commentaires est indisponible");
+  assert.equal(next.text, draftText);
+  assert.equal(next.comments.length, 0);
 });
