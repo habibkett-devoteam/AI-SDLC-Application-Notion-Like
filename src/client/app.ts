@@ -1,5 +1,6 @@
 import type { Block, Page, PageSummary } from "../shared/types.js";
 import { api, type PagePatch } from "./api.js";
+import { createCommentsPanel } from "./comments.js";
 import { $, el, iconButton, svgIcon, toast, uid } from "./dom.js";
 import { BlockEditor } from "./editor.js";
 import { openCoverPicker, openEmojiPicker, openSearch, openTemplates, openTrash } from "./modals.js";
@@ -248,7 +249,9 @@ function renderPage(page: Page): void {
   const tail = el("div", { class: "editor-tail", "aria-hidden": "true" });
   tail.addEventListener("click", () => editor.focusEnd());
 
-  main.replaceChildren(topbar, el("div", { class: "scroller" }, banner, cover, el("article", { class: "page" }, header, editor.root, readOnly ? null : tail)));
+  const scroller = el("div", { class: "scroller" }, banner, cover, el("article", { class: "page" }, header, editor.root, readOnly ? null : tail));
+  const commentsPanel = createCommentsPanel(page.id, readOnly);
+  main.replaceChildren(topbar, el("div", { class: "page-body" }, scroller, commentsPanel));
   drawBreadcrumb();
   document.title = `${page.icon ? `${page.icon} ` : ""}${pageLabel(page)}`;
   if (!readOnly && page.title === "" && page.blocks.length === 0) title.focus();
